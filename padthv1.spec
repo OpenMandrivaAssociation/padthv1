@@ -2,19 +2,20 @@
 
 Summary:	An old-school polyphonic additive synthesizer
 Name:	padthv1
-Version:	1.4.2
+Version:	1.5.3
 Release:	1
-License:	GPLv2+
+# Presets are under Creative Commons
+License:	GPL-2.0-or-later and CC-BY-1.0
 Group:	Sound/Midi
 Url:		https://padthv1.sourceforge.io
 Source0:	http://sourceforge.net/projects/padthv1/files/padthv1/%{version}/%{name}-%{version}.tar.gz
-BuildRequires:	make
 BuildRequires:	cmake >= 3.15
 BuildRequires:	desktop-file-utils
 BuildRequires:	git
+BuildRequires:	make
 BuildRequires:	qmake-qt6
 BuildRequires:	qt6-qtbase-theme-gtk3
-BuildRequires:	cmake(Qt6) >= 6.9
+BuildRequires:	cmake(Qt6) >= 6.11
 BuildRequires:	cmake(Qt6Core)
 BuildRequires:	cmake(Qt6Gui)
 BuildRequires:	cmake(Qt6LinguistTools)
@@ -45,6 +46,7 @@ Features:
 %{_datadir}/applications/org.rncbc.%{name}.desktop
 %{_datadir}/metainfo/org.rncbc.%{name}.metainfo.xml
 %{_datadir}/%{name}/palette/
+%{_datadir}/%{name}/preset/
 %{_iconsdir}/hicolor/32x32/apps/org.rncbc.%{name}.png
 %{_iconsdir}/hicolor/32x32/mimetypes/org.rncbc.%{name}.application-x-%{name}-preset.png
 %{_iconsdir}/hicolor/scalable/apps/org.rncbc.%{name}.svg
@@ -78,8 +80,7 @@ variant of additive synthesis.
 
 %build
 %cmake -DCONFIG_QT6=yes \
-				-DCONFIG_NSM=no \
-				-DCONFIG_WAYLAND=no
+				-DCONFIG_NSM=yes
 
 %make_build
 
